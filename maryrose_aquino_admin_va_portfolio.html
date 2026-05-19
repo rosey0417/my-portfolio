@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maryrose Aquino — Administrative Assistant VA</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F8F6F1;
+  --surface:#FFFFFF;
+  --ink:#18160F;
+  --ink-2:#4B4740;
+  --ink-3:#908A82;
+  --green:#1E5B4A;
+  --green-mid:#2D7A63;
+  --green-light:#EAF4F0;
+  --green-pale:#F2FAF7;
+  --gold:#8C6D2F;
+  --gold-light:#F9F3E6;
+  --line:rgba(24,22,15,0.1);
+  --line-soft:rgba(24,22,15,0.06);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Outfit',sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  font-size:16px;
+  line-height:1.7;
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 4rem;
+  height:56px;
+  background:rgba(248,246,241,0.88);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line-soft);
+}
+.nav-brand{
+  font-family:'Cormorant Garamond',serif;
+  font-size:17px;font-weight:600;
+  color:var(--ink);letter-spacing:0.02em;
+}
+.nav-brand em{color:var(--green-mid);font-style:normal}
+.nav-menu{display:flex;gap:2rem;list-style:none}
+.nav-menu a{
+  font-size:12px;font-weight:500;
+  letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--ink-3);text-decoration:none;
+  transition:color .2s;
+}
+.nav-menu a:hover{color:var(--green)}
+.nav-cta{
+  background:var(--green);color:#fff;
+  border:none;padding:9px 20px;border-radius:6px;
+  font-family:'Outfit',sans-serif;font-size:12px;font-weight:500;
+  letter-spacing:0.06em;text-transform:uppercase;
+  cursor:pointer;text-decoration:none;
+  transition:background .2s;
+}
+.nav-cta:hover{background:var(--green-mid)}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;padding-top:56px;
+  display:grid;grid-template-columns:55% 45%;
+}
+.hero-left{
+  padding:7rem 4rem 5rem 5rem;
+  display:flex;flex-direction:column;justify-content:center;
+  position:relative;
+}
+.hero-left::after{
+  content:'';
+  position:absolute;right:0;top:10%;bottom:10%;
+  width:1px;background:var(--line-soft);
+}
+.available-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--green-light);
+  border:1px solid rgba(30,91,74,0.15);
+  border-radius:100px;
+  padding:6px 14px;
+  font-size:12px;font-weight:500;
+  color:var(--green);
+  letter-spacing:0.04em;
+  margin-bottom:2.5rem;
+  width:fit-content;
+}
+.available-pill::before{
+  content:'';width:7px;height:7px;border-radius:50%;
+  background:var(--green-mid);
+  box-shadow:0 0 0 3px rgba(30,91,74,0.2);
+}
+.hero-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3.2rem,5vw,5.5rem);
+  font-weight:500;
+  line-height:1.0;
+  letter-spacing:-0.02em;
+  color:var(--ink);
+  margin-bottom:0.4em;
+}
+.hero-title .line2{
+  font-style:italic;color:var(--green-mid);
+  display:block;
+}
+.hero-subtitle{
+  font-size:15px;font-weight:300;
+  color:var(--ink-2);
+  max-width:460px;
+  margin-bottom:2.5rem;
+  line-height:1.75;
+}
+.hero-chips{
+  display:flex;flex-wrap:wrap;gap:8px;
+  margin-bottom:3rem;
+}
+.chip{
+  font-size:12px;font-weight:500;
+  padding:5px 13px;border-radius:100px;
+  letter-spacing:0.03em;
+  border:1px solid var(--line);
+  color:var(--ink-2);
+  background:var(--surface);
+}
+.chip.primary{
+  background:var(--green-light);
+  border-color:rgba(30,91,74,0.2);
+  color:var(--green);
+}
+.hero-actions{display:flex;gap:12px;align-items:center}
+.btn-green{
+  background:var(--green);color:#fff;border:none;
+  padding:13px 28px;border-radius:8px;
+  font-family:'Outfit',sans-serif;font-size:14px;font-weight:500;
+  cursor:pointer;text-decoration:none;
+  display:inline-block;transition:background .2s,transform .15s;
+}
+.btn-green:hover{background:var(--green-mid);transform:translateY(-1px)}
+.btn-ghost{
+  background:transparent;color:var(--ink);
+  border:1px solid var(--line);
+  padding:13px 28px;border-radius:8px;
+  font-family:'Outfit',sans-serif;font-size:14px;font-weight:400;
+  cursor:pointer;text-decoration:none;display:inline-block;
+  transition:border-color .2s,background .2s;
+}
+.btn-ghost:hover{border-color:var(--green);background:var(--green-pale)}
+
+.hero-right{
+  padding:7rem 4rem 5rem;
+  display:flex;flex-direction:column;justify-content:center;
+  gap:1.25rem;
+}
+.hero-intro-label{
+  font-size:11px;font-weight:500;letter-spacing:0.12em;
+  text-transform:uppercase;color:var(--ink-3);
+  margin-bottom:.25rem;
+}
+.hero-quote{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.55rem;font-weight:400;font-style:italic;
+  line-height:1.5;color:var(--ink);
+  border-left:2px solid var(--green-mid);
+  padding-left:1.25rem;
+  margin:1rem 0;
+}
+.kpi-row{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:12px;margin-top:1rem;
+}
+.kpi-card{
+  background:var(--surface);
+  border:1px solid var(--line-soft);
+  border-radius:12px;
+  padding:1.25rem;
+}
+.kpi-val{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.2rem;font-weight:600;
+  line-height:1;color:var(--green);
+  margin-bottom:4px;
+}
+.kpi-lbl{
+  font-size:12px;font-weight:400;
+  color:var(--ink-3);line-height:1.4;
+}
+.contact-quick{
+  display:flex;flex-direction:column;gap:10px;
+  margin-top:0.5rem;
+}
+.contact-row{
+  display:flex;align-items:center;gap:10px;
+  font-size:13px;color:var(--ink-2);
+}
+.contact-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--green-light);
+  border:1.5px solid var(--green-mid);
+  flex-shrink:0;
+}
+
+/* ── WHAT I DO ── */
+.what-section{
+  background:var(--green);
+  padding:5rem;
+}
+.what-inner{
+  display:grid;grid-template-columns:300px 1fr;gap:5rem;align-items:start;
+}
+.what-left{}
+.what-tag{
+  font-size:11px;font-weight:500;letter-spacing:0.14em;
+  text-transform:uppercase;color:rgba(255,255,255,0.5);
+  margin-bottom:1rem;
+}
+.what-heading{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.8rem;font-weight:500;
+  line-height:1.1;color:#fff;
+  margin-bottom:1.5rem;
+}
+.what-body{
+  font-size:14px;font-weight:300;
+  color:rgba(255,255,255,0.65);
+  line-height:1.8;
+}
+.what-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:16px;
+}
+.what-card{
+  background:rgba(255,255,255,0.07);
+  border:1px solid rgba(255,255,255,0.12);
+  border-radius:12px;
+  padding:1.5rem;
+  transition:background .2s;
+}
+.what-card:hover{background:rgba(255,255,255,0.12)}
+.what-card-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2rem;font-weight:400;
+  color:rgba(255,255,255,0.2);
+  margin-bottom:0.75rem;
+  line-height:1;
+}
+.what-card-title{
+  font-size:15px;font-weight:500;
+  color:#fff;margin-bottom:8px;
+}
+.what-card-desc{
+  font-size:13px;font-weight:300;
+  color:rgba(255,255,255,0.6);
+  line-height:1.65;
+  margin-bottom:12px;
+}
+.what-card-tags{display:flex;flex-wrap:wrap;gap:6px}
+.wtag{
+  font-size:11px;font-weight:400;
+  padding:3px 9px;border-radius:100px;
+  background:rgba(255,255,255,0.1);
+  color:rgba(255,255,255,0.7);
+  letter-spacing:0.02em;
+}
+
+/* ── EXPERIENCE ── */
+.exp-section{background:var(--bg);padding:6rem 5rem}
+.sec-tag{
+  font-size:11px;font-weight:500;letter-spacing:0.14em;
+  text-transform:uppercase;color:var(--green-mid);
+  margin-bottom:8px;
+}
+.sec-heading{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.8rem;font-weight:500;
+  letter-spacing:-0.01em;color:var(--ink);
+  margin-bottom:3rem;
+}
+.exp-grid{display:flex;flex-direction:column;gap:0}
+.exp-row{
+  display:grid;grid-template-columns:200px 60px 1fr;
+  align-items:start;
+  padding:2rem 0;
+  border-top:1px solid var(--line-soft);
+}
+.exp-row:last-child{border-bottom:1px solid var(--line-soft)}
+.exp-meta{}
+.exp-co{font-size:13px;font-weight:500;color:var(--ink);margin-bottom:3px}
+.exp-period{font-size:12px;color:var(--ink-3)}
+.exp-loc{font-size:11px;color:var(--ink-3);font-style:italic;margin-top:3px}
+.exp-dot-col{
+  display:flex;flex-direction:column;
+  align-items:center;padding-top:6px;
+}
+.exp-dot{
+  width:11px;height:11px;border-radius:50%;
+  border:2px solid var(--green-mid);
+  background:var(--bg);
+  flex-shrink:0;
+}
+.exp-content{}
+.exp-role{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.35rem;font-weight:500;
+  color:var(--ink);margin-bottom:12px;
+}
+.exp-va-note{
+  display:inline-block;
+  background:var(--green-light);
+  color:var(--green);
+  font-size:11px;font-weight:500;
+  padding:3px 10px;border-radius:100px;
+  letter-spacing:0.05em;
+  margin-bottom:12px;
+  border:1px solid rgba(30,91,74,0.15);
+}
+.exp-points{
+  list-style:none;
+  display:flex;flex-direction:column;gap:7px;
+}
+.exp-points li{
+  font-size:14px;color:var(--ink-2);
+  line-height:1.65;
+  padding-left:18px;
+  position:relative;
+}
+.exp-points li::before{
+  content:'›';
+  position:absolute;left:0;
+  color:var(--green-mid);font-size:16px;line-height:1.4;
+}
+
+/* ── SKILLS ── */
+.skills-section{
+  background:var(--surface);
+  padding:6rem 5rem;
+}
+.skills-layout{
+  display:grid;grid-template-columns:1fr 1fr;gap:4rem;
+}
+.skills-col-title{
+  font-size:13px;font-weight:500;
+  letter-spacing:0.06em;text-transform:uppercase;
+  color:var(--green);
+  margin-bottom:1.75rem;
+  padding-bottom:1rem;
+  border-bottom:1px solid var(--line-soft);
+}
+.skill-list{display:flex;flex-direction:column;gap:16px}
+.skill-item{}
+.skill-top{
+  display:flex;justify-content:space-between;
+  align-items:center;margin-bottom:6px;
+}
+.skill-name{font-size:14px;font-weight:400;color:var(--ink)}
+.skill-pct{font-size:12px;color:var(--ink-3)}
+.skill-track{
+  height:2px;background:var(--line-soft);
+  border-radius:10px;overflow:hidden;
+}
+.skill-fill{
+  height:100%;border-radius:10px;
+  background:var(--green-mid);
+  transition:width 1s ease;
+}
+
+/* ── TOOLS ── */
+.tools-section{background:var(--bg);padding:6rem 5rem}
+.tools-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(140px,1fr));
+  gap:14px;
+  margin-top:2.5rem;
+}
+.tool-pill{
+  background:var(--surface);
+  border:1px solid var(--line-soft);
+  border-radius:10px;
+  padding:14px 12px;
+  text-align:center;
+  transition:border-color .2s,transform .2s;
+}
+.tool-pill:hover{border-color:rgba(30,91,74,0.3);transform:translateY(-2px)}
+.tool-icon{font-size:24px;margin-bottom:8px;display:block}
+.tool-nm{font-size:13px;font-weight:500;color:var(--ink);margin-bottom:2px}
+.tool-cat-lbl{font-size:11px;color:var(--ink-3)}
+
+/* ── WHY HIRE ── */
+.why-section{
+  background:var(--gold-light);
+  padding:6rem 5rem;
+}
+.why-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;
+  margin-top:3rem;
+}
+.why-card{
+  background:var(--surface);
+  border-radius:14px;
+  padding:2rem;
+  border:1px solid rgba(140,109,47,0.12);
+}
+.why-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:3rem;font-weight:400;
+  color:rgba(140,109,47,0.2);
+  line-height:1;margin-bottom:12px;
+}
+.why-title{
+  font-size:15px;font-weight:600;
+  color:var(--ink);margin-bottom:8px;
+}
+.why-body{
+  font-size:13px;font-weight:300;
+  color:var(--ink-2);line-height:1.75;
+}
+
+/* ── CONTACT ── */
+.contact-section{
+  background:var(--ink);
+  padding:7rem 5rem;
+  display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;
+}
+.contact-left{}
+.contact-tag{
+  font-size:11px;font-weight:500;letter-spacing:0.14em;
+  text-transform:uppercase;color:rgba(255,255,255,0.35);
+  margin-bottom:1rem;
+}
+.contact-heading{
+  font-family:'Cormorant Garamond',serif;
+  font-size:3.2rem;font-weight:400;
+  color:#fff;line-height:1.1;
+  margin-bottom:1.5rem;
+}
+.contact-heading em{color:var(--green-mid);font-style:italic}
+.contact-sub{
+  font-size:14px;font-weight:300;
+  color:rgba(255,255,255,0.5);
+  line-height:1.8;margin-bottom:2.5rem;
+}
+.contact-right{
+  display:flex;flex-direction:column;gap:1rem;
+}
+.contact-item{
+  display:flex;align-items:center;gap:1rem;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:12px;
+  padding:1.25rem 1.5rem;
+  text-decoration:none;
+  transition:background .2s;
+}
+.contact-item:hover{background:rgba(255,255,255,0.09)}
+.ci-icon{
+  width:42px;height:42px;border-radius:10px;
+  background:rgba(45,122,99,0.25);
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;flex-shrink:0;
+}
+.ci-label{
+  font-size:11px;font-weight:500;
+  color:rgba(255,255,255,0.35);
+  letter-spacing:0.08em;text-transform:uppercase;
+  margin-bottom:3px;
+}
+.ci-val{font-size:14px;font-weight:400;color:#fff}
+
+footer{
+  background:var(--ink);
+  border-top:1px solid rgba(255,255,255,0.05);
+  text-align:center;
+  padding:1.5rem;
+  font-size:12px;
+  color:rgba(255,255,255,0.2);
+  letter-spacing:0.04em;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(18px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.a{animation:fadeUp .65s ease both}
+.d1{animation-delay:.08s}.d2{animation-delay:.18s}
+.d3{animation-delay:.3s}.d4{animation-delay:.44s}
+.d5{animation-delay:.58s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  nav{padding:0 1.5rem}
+  .nav-menu{display:none}
+  .hero{grid-template-columns:1fr}
+  .hero-left{padding:5rem 1.5rem 3rem}
+  .hero-left::after{display:none}
+  .hero-right{padding:0 1.5rem 4rem}
+  .what-section{padding:4rem 1.5rem}
+  .what-inner{grid-template-columns:1fr;gap:2rem}
+  .what-grid{grid-template-columns:1fr}
+  .exp-section,.skills-section,.tools-section,.why-section{padding:4rem 1.5rem}
+  .exp-row{grid-template-columns:1fr}
+  .exp-dot-col{display:none}
+  .exp-meta{margin-bottom:10px}
+  .skills-layout{grid-template-columns:1fr;gap:2.5rem}
+  .why-grid{grid-template-columns:1fr;gap:1rem}
+  .contact-section{grid-template-columns:1fr;padding:4rem 1.5rem;gap:3rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Maryrose <em>Aquino</em></div>
+  <ul class="nav-menu">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="available-pill a">Open to Remote Work · Philippines</div>
+    <h1 class="hero-title a d1">
+      Administrative<br>
+      <span class="line2">Assistant VA</span>
+    </h1>
+    <p class="hero-subtitle a d2">
+      I keep businesses organized, responsive, and running smoothly — handling the admin tasks that slow you down so you can focus on what matters most.
+    </p>
+    <div class="hero-chips a d3">
+      <span class="chip primary">Email & Calendar Management</span>
+      <span class="chip primary">Document Preparation</span>
+      <span class="chip primary">Data Entry & Reporting</span>
+      <span class="chip">HR Admin Support</span>
+      <span class="chip">Client Coordination</span>
+      <span class="chip">CRM Management</span>
+      <span class="chip">Contract Drafting</span>
+      <span class="chip">Scheduling</span>
+    </div>
+    <div class="hero-actions a d4">
+      <a href="#contact" class="btn-green">Let's Work Together</a>
+      <a href="#services" class="btn-ghost">See My Services</a>
+    </div>
+  </div>
+  <div class="hero-right a d2">
+    <p class="hero-intro-label">About Me</p>
+    <blockquote class="hero-quote">
+      "I bring 5+ years of corporate admin experience directly to your business — remotely, reliably, and with precision."
+    </blockquote>
+    <div class="kpi-row">
+      <div class="kpi-card">
+        <div class="kpi-val">100%</div>
+        <div class="kpi-lbl">Data entry accuracy maintained across all roles</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">5+</div>
+        <div class="kpi-lbl">Years of admin & corporate operations experience</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">APAC</div>
+        <div class="kpi-lbl">Multi-region HR document & compliance handling</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">B2B</div>
+        <div class="kpi-lbl">High-value corporate client relationship management</div>
+      </div>
+    </div>
+    <div class="contact-quick" style="margin-top:1rem">
+      <div class="contact-row">
+        <div class="contact-dot"></div>
+        <span>maryroseaquino99@gmail.com</span>
+      </div>
+      <div class="contact-row">
+        <div class="contact-dot"></div>
+        <span>+63 908 702 0919</span>
+      </div>
+      <div class="contact-row">
+        <div class="contact-dot"></div>
+        <span>Muntinlupa City, Philippines · GMT+8</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT I DO -->
+<section class="what-section" id="services">
+  <div class="what-inner">
+    <div class="what-left">
+      <div class="what-tag">Core Services</div>
+      <h2 class="what-heading">What I Can Do For You</h2>
+      <p class="what-body">From inbox zero to airtight HR paperwork — I handle the full spectrum of admin tasks that keep your operations professional and efficient.</p>
+    </div>
+    <div class="what-grid">
+      <div class="what-card">
+        <div class="what-card-num">01</div>
+        <div class="what-card-title">Email & Inbox Management</div>
+        <div class="what-card-desc">Organize, prioritize, and respond to emails. Draft professional correspondence and ensure nothing slips through the cracks.</div>
+        <div class="what-card-tags">
+          <span class="wtag">Inbox Triage</span>
+          <span class="wtag">Drafting</span>
+          <span class="wtag">Follow-ups</span>
+        </div>
+      </div>
+      <div class="what-card">
+        <div class="what-card-num">02</div>
+        <div class="what-card-title">Calendar & Scheduling</div>
+        <div class="what-card-desc">Coordinate meetings, manage calendars, schedule appointments, and send timely reminders to keep your day on track.</div>
+        <div class="what-card-tags">
+          <span class="wtag">Scheduling</span>
+          <span class="wtag">Meeting Coordination</span>
+          <span class="wtag">Reminders</span>
+        </div>
+      </div>
+      <div class="what-card">
+        <div class="what-card-num">03</div>
+        <div class="what-card-title">Document & Contract Prep</div>
+        <div class="what-card-desc">Draft, format, and manage contracts, offers, reports, and business documents with 100% accuracy and compliance.</div>
+        <div class="what-card-tags">
+          <span class="wtag">Contract Drafting</span>
+          <span class="wtag">MS Office</span>
+          <span class="wtag">Formatting</span>
+        </div>
+      </div>
+      <div class="what-card">
+        <div class="what-card-num">04</div>
+        <div class="what-card-title">Data Entry & Reporting</div>
+        <div class="what-card-desc">High-volume data processing, spreadsheet management, and report generation with meticulous attention to accuracy.</div>
+        <div class="what-card-tags">
+          <span class="wtag">Excel / Sheets</span>
+          <span class="wtag">CRM Entry</span>
+          <span class="wtag">Reporting</span>
+        </div>
+      </div>
+      <div class="what-card">
+        <div class="what-card-num">05</div>
+        <div class="what-card-title">HR Admin & Onboarding</div>
+        <div class="what-card-desc">Process job offers, employment contracts, and onboarding documentation. Liaise with HR teams and ensure compliance.</div>
+        <div class="what-card-tags">
+          <span class="wtag">HRSS</span>
+          <span class="wtag">ServiceNow</span>
+          <span class="wtag">Compliance</span>
+        </div>
+      </div>
+      <div class="what-card">
+        <div class="what-card-num">06</div>
+        <div class="what-card-title">Client & Stakeholder Comms</div>
+        <div class="what-card-desc">Handle client inquiries, coordinate with stakeholders, manage CRM records, and ensure professional communication at every touchpoint.</div>
+        <div class="what-card-tags">
+          <span class="wtag">Salesforce</span>
+          <span class="wtag">Client Relations</span>
+          <span class="wtag">Escalations</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="exp-section" id="experience">
+  <div class="sec-tag">Career Background</div>
+  <h2 class="sec-heading">Work Experience</h2>
+  <div class="exp-grid">
+
+    <div class="exp-row">
+      <div class="exp-meta">
+        <div class="exp-co">Amkor Technology</div>
+        <div class="exp-period">Jun 2025 – Mar 2026</div>
+        <div class="exp-loc">Taoyuan, Taiwan</div>
+      </div>
+      <div class="exp-dot-col"><div class="exp-dot"></div></div>
+      <div class="exp-content">
+        <div class="exp-role">Technician · QA Documentation</div>
+        <div class="exp-va-note">Admin VA Relevance: Technical Reporting & Documentation</div>
+        <ul class="exp-points">
+          <li>Generated and filed detailed non-conformance reports — demonstrates strong technical documentation skills applicable to admin report writing</li>
+          <li>Managed strict production records and cleanroom compliance logs, building disciplined attention to documentation accuracy</li>
+          <li>Coordinated inspection data across teams, reinforcing cross-functional admin communication skills</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-row">
+      <div class="exp-meta">
+        <div class="exp-co">Concentrix Daksh</div>
+        <div class="exp-period">Aug 2022 – Jul 2025</div>
+        <div class="exp-loc">Muntinlupa City, PH</div>
+      </div>
+      <div class="exp-dot-col"><div class="exp-dot"></div></div>
+      <div class="exp-content">
+        <div class="exp-role">Advisor II · B2B Client Services</div>
+        <div class="exp-va-note">Admin VA Relevance: Client Coordination, Scheduling & CRM</div>
+        <ul class="exp-points">
+          <li>Managed corporate client accounts end-to-end — coordinating communications, tracking account health, and resolving issues promptly</li>
+          <li>Onboarded and mentored new team members on professional protocols and system workflows</li>
+          <li>Conducted regular quality audits across voice, email, and chat — strengthening written communication precision</li>
+          <li>Maintained meticulous CRM records and documented all client interactions using Salesforce</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-row">
+      <div class="exp-meta">
+        <div class="exp-co">Conduent</div>
+        <div class="exp-period">Nov 2021 – Jan 2022</div>
+        <div class="exp-loc">Pasay City, PH</div>
+      </div>
+      <div class="exp-dot-col"><div class="exp-dot"></div></div>
+      <div class="exp-content">
+        <div class="exp-role">HR Solutions Services Associate III</div>
+        <div class="exp-va-note">Admin VA Relevance: HR Admin, Contracts & Document Management</div>
+        <ul class="exp-points">
+          <li>Drafted and processed high-volume employment contracts and official job offers for the entire APAC region</li>
+          <li>Served as key liaison between HR Business Partners — managing documentation requests and resolving complex admin issues</li>
+          <li>Processed service tickets with 100% data accuracy while ensuring full compliance with regional labor regulations</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-row">
+      <div class="exp-meta">
+        <div class="exp-co">Genpact Services LLC</div>
+        <div class="exp-period">Nov 2019 – Jul 2020</div>
+        <div class="exp-loc">Muntinlupa City, PH</div>
+      </div>
+      <div class="exp-dot-col"><div class="exp-dot"></div></div>
+      <div class="exp-content">
+        <div class="exp-role">Process Associate</div>
+        <div class="exp-va-note">Admin VA Relevance: Accounts Management & Professional Communication</div>
+        <ul class="exp-points">
+          <li>Managed and tracked a large portfolio of accounts — building strong organizational and follow-up discipline</li>
+          <li>Maintained 100% regulatory compliance in all communications and recordkeeping (FDCPA)</li>
+          <li>Applied advanced negotiation and professional writing skills in all client-facing correspondence</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills-section" id="skills">
+  <div class="sec-tag">Core Competencies</div>
+  <h2 class="sec-heading">Skills & Proficiency</h2>
+  <div class="skills-layout">
+    <div>
+      <div class="skills-col-title">Administrative Skills</div>
+      <div class="skill-list">
+        <div class="skill-item">
+          <div class="skill-top"><span class="skill-name">Document & Contract Management</span><span class="skill-pct">95%</span></div>
+          <div class="skill-track"><div class="skill-fill" style="width:95%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-top"><span class="skill-name">Data Entry & Accuracy</span><span class="skill-pct">100%</span></div>
+          <div class="skill-track"><div class="skill-fill" style="width:100%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-top"><span class="skill-name">Email & Communication Management</span><span class="skill-pct">90%</span></div>
+          <div class="skill-track"><div class="skill-fill" style="width:90%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-top"><span class="skill-name">Scheduling & Calendar Management</span><span class="skill-pct">85%</span></div>
+          <div class="skill-track"><div class="skill-fill" style="width:85%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-top"><span class="skill-name">Report Writing & Documentation</span><span class="skill-pct">90%</span></div>
+          <div class="skill-track"><div class="skill-fill" style="width:90%"></div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="skills-col-title">Operations & Soft Skills</div>
+      <div class="skill-list">
+        <div class="skill-item">
+          <div class="skill-top"><span class="skill-name">HR Onboarding & HRSS</span><span class="skill-pct">90%</span></div>
+          <div class="skill-track"><div class="skill-fill" style="width:90%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-top"><span class="skill-name">CRM & Client Coordination</span><span class="skill-pct">88%</span></div>
+          <div class="skill-track"><div class="skill-fill" style="width:88%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-top"><span class="skill-name">Professional Written Communication</span><span class="skill-pct">92%</span></div>
+          <div class="skill-track"><div class="skill-fill" style="width:92%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-top"><span class="skill-name">Compliance & Quality Auditing</span><span class="skill-pct">88%</span></div>
+          <div class="skill-track"><div class="skill-fill" style="width:88%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-top"><span class="skill-name">Prioritization & Task Management</span><span class="skill-pct">90%</span></div>
+          <div class="skill-track"><div class="skill-fill" style="width:90%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section class="tools-section">
+  <div class="sec-tag">Software & Platforms</div>
+  <h2 class="sec-heading">Tools I Work With</h2>
+  <div class="tools-grid">
+    <div class="tool-pill"><span class="tool-icon">📧</span><div class="tool-nm">Outlook</div><div class="tool-cat-lbl">Email Management</div></div>
+    <div class="tool-pill"><span class="tool-icon">📅</span><div class="tool-nm">Google Calendar</div><div class="tool-cat-lbl">Scheduling</div></div>
+    <div class="tool-pill"><span class="tool-icon">📊</span><div class="tool-nm">MS Excel</div><div class="tool-cat-lbl">Data & Reporting</div></div>
+    <div class="tool-pill"><span class="tool-icon">📝</span><div class="tool-nm">MS Word</div><div class="tool-cat-lbl">Documents</div></div>
+    <div class="tool-pill"><span class="tool-icon">📑</span><div class="tool-nm">MS PowerPoint</div><div class="tool-cat-lbl">Presentations</div></div>
+    <div class="tool-pill"><span class="tool-icon">☁️</span><div class="tool-nm">Salesforce</div><div class="tool-cat-lbl">CRM</div></div>
+    <div class="tool-pill"><span class="tool-icon">🎫</span><div class="tool-nm">ServiceNow</div><div class="tool-cat-lbl">HR Ticketing</div></div>
+    <div class="tool-pill"><span class="tool-icon">🔧</span><div class="tool-nm">CRM Tools</div><div class="tool-cat-lbl">Client Mgmt</div></div>
+    <div class="tool-pill"><span class="tool-icon">🖥️</span><div class="tool-nm">MS Office 365</div><div class="tool-cat-lbl">Productivity Suite</div></div>
+    <div class="tool-pill"><span class="tool-icon">📁</span><div class="tool-nm">Google Drive</div><div class="tool-cat-lbl">File Management</div></div>
+    <div class="tool-pill"><span class="tool-icon">✅</span><div class="tool-nm">Task Managers</div><div class="tool-cat-lbl">Productivity</div></div>
+    <div class="tool-pill"><span class="tool-icon">🌐</span><div class="tool-nm">Video Conferencing</div><div class="tool-cat-lbl">Zoom / Meet</div></div>
+  </div>
+</section>
+
+<!-- WHY HIRE ME -->
+<section class="why-section">
+  <div class="sec-tag">Why Choose Me</div>
+  <h2 class="sec-heading">What Sets Me Apart</h2>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-num">01</div>
+      <div class="why-title">Corporate-Grade Accuracy</div>
+      <div class="why-body">I've maintained 100% data accuracy across high-volume roles in multi-national companies. Every document, entry, and report I handle meets professional standards — no exceptions.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">02</div>
+      <div class="why-title">Multi-Domain Experience</div>
+      <div class="why-body">From HR contracts and B2B client management to quality auditing and compliance — I've navigated complex admin environments across the APAC region and US-based operations.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">03</div>
+      <div class="why-title">Calm Under Pressure</div>
+      <div class="why-body">Three years managing corporate escalations and high-stakes client accounts taught me to prioritize quickly, communicate clearly, and keep operations smooth — even when things get hectic.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">04</div>
+      <div class="why-title">Tech-Ready & Adaptable</div>
+      <div class="why-body">Proficient in Salesforce, ServiceNow, and the full MS Office Suite. I learn new tools quickly and integrate seamlessly into existing workflows without hand-holding.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">05</div>
+      <div class="why-title">Clear Communicator</div>
+      <div class="why-body">Fluent in English with a background in professional B2B correspondence and quality auditing. Your emails, documents, and client messages will always sound polished.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">06</div>
+      <div class="why-title">Reliable & Self-Managed</div>
+      <div class="why-body">Experienced in fully remote-ready corporate environments. I deliver independently, meet deadlines consistently, and keep you updated — without needing to be micromanaged.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-left">
+    <div class="contact-tag">Get In Touch</div>
+    <h2 class="contact-heading">Let's Make Your<br><em>Admin Effortless</em></h2>
+    <p class="contact-sub">Looking for a reliable Administrative Assistant VA to handle your back-end operations? I'm available for part-time, full-time, and project-based remote work.</p>
+    <a href="mailto:maryroseaquino99@gmail.com" class="btn-green" style="font-size:15px;padding:15px 32px">Send Me a Message →</a>
+  </div>
+  <div class="contact-right">
+    <a href="mailto:maryroseaquino99@gmail.com" class="contact-item">
+      <div class="ci-icon">✉️</div>
+      <div>
+        <div class="ci-label">Email</div>
+        <div class="ci-val">maryroseaquino99@gmail.com</div>
+      </div>
+    </a>
+    <a href="tel:+639087020919" class="contact-item">
+      <div class="ci-icon">📱</div>
+      <div>
+        <div class="ci-label">Phone / WhatsApp</div>
+        <div class="ci-val">+63 908 702 0919</div>
+      </div>
+    </a>
+    <div class="contact-item">
+      <div class="ci-icon">📍</div>
+      <div>
+        <div class="ci-label">Location</div>
+        <div class="ci-val">Muntinlupa City, Philippines · GMT+8</div>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div class="ci-icon">🎓</div>
+      <div>
+        <div class="ci-label">Education</div>
+        <div class="ci-val">B.S. Information Technology · PLM</div>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div class="ci-icon">🌐</div>
+      <div>
+        <div class="ci-label">Languages</div>
+        <div class="ci-val">English (Fluent) · Tagalog (Native)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Maryrose Aquino · Administrative Assistant VA · Philippines
+</footer>
+
+</body>
+</html>
